@@ -5,3 +5,10 @@ service ril-daemon /system/bin/rild
     socket rild-debug stream 660 radio system
     user root
     group radio cache inet misc audio log readproc wakelock qcom_diag
+    disabled
+
+# Fairphone 2: Start the RIL daemon after applying custom migrations to the
+# qcril.db, so that they take effect without an additional reboot.
+# See migrate_qcril_db for details.
+on property:fp2.qcril_db_migration_done=1
+    enable ril-daemon
