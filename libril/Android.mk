@@ -28,6 +28,10 @@ LOCAL_SHARED_LIBRARIES := \
 LOCAL_STATIC_LIBRARIES := \
     libprotobuf-c-nano-enable_malloc-32bit \
 
+ifeq ($(TARGET_DISCARD_NETWORK_SCAN),true)
+    LOCAL_CFLAGS += -DNETWORK_SCAN_NOT_SUPPORTED
+endif
+
 LOCAL_CFLAGS += -Wall -Wextra -Wno-unused-parameter -Werror
 LOCAL_CFLAGS += -DPB_FIELD_32BIT
 
