@@ -1363,6 +1363,12 @@ Return<void> RadioImpl::startNetworkScan(int32_t serial, const V1_1::NetworkScan
         return Void();
     }
 
+#ifdef NETWORK_SCAN_NOT_SUPPORTED              /* Qualcomm ril doesn't support RIL_REQUEST_START_NETWORK_SCAN */
+    RLOGD("RIL_REQUEST_START_NETWORK_SCAN not supported");
+    sendErrorResponse(pRI, RIL_E_REQUEST_NOT_SUPPORTED);
+    return Void();
+#else
+
     if (request.specifiers.size() > MAX_RADIO_ACCESS_NETWORKS) {
         sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
         return Void();
@@ -1417,6 +1423,7 @@ Return<void> RadioImpl::startNetworkScan(int32_t serial, const V1_1::NetworkScan
             mSlotId);
 
     return Void();
+#endif
 }
 
 Return<void> RadioImpl::stopNetworkScan(int32_t serial) {
