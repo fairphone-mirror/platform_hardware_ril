@@ -102,6 +102,19 @@ static pthread_rwlock_t radioServiceRwlock4 = PTHREAD_RWLOCK_INITIALIZER;
 #endif
 #endif
 
+namespace {
+
+int clampWarn(const char* name, const int value, const int min, const int max) {
+    const int clamped = (value < min) ? min : (value > max) ? max : value;
+    if (clamped != value) {
+        RLOGW("Clamping value %s (%i) into valid range [%i, %i]", name, value, min, max);
+    }
+    return clamped;
+}
+
+}
+
+
 void convertRilHardwareConfigListToHal(void *response, size_t responseLen,
         hidl_vec<HardwareConfig>& records);
 
@@ -8023,8 +8036,8 @@ void convertRilCellInfoListToHal(void *response, size_t responseLen, hidl_vec<Ce
                         rillCellInfo->CellInfo.lte.cellIdentityLte.earfcn;
                 cellInfoLte->signalStrengthLte.signalStrength =
                         rillCellInfo->CellInfo.lte.signalStrengthLte.signalStrength;
-                cellInfoLte->signalStrengthLte.rsrp =
-                        rillCellInfo->CellInfo.lte.signalStrengthLte.rsrp;
+                cellInfoLte->signalStrengthLte.rsrp = clampWarn("rsrp",
+                        rillCellInfo->CellInfo.lte.signalStrengthLte.rsrp, 44, 140);
                 cellInfoLte->signalStrengthLte.rsrq =
                         rillCellInfo->CellInfo.lte.signalStrengthLte.rsrq;
                 cellInfoLte->signalStrengthLte.rssnr =
