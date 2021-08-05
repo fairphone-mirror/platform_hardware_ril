@@ -7984,10 +7984,10 @@ void convertRilCellInfoListToHal(void *response, size_t responseLen, hidl_vec<Ce
                         rillCellInfo->CellInfo.wcdma.cellIdentityWcdma.cid;
                 cellInfoWcdma->cellIdentityWcdma.psc =
                         rillCellInfo->CellInfo.wcdma.cellIdentityWcdma.psc;
-                cellInfoWcdma->cellIdentityWcdma.uarfcn =
-                        rillCellInfo->CellInfo.wcdma.cellIdentityWcdma.uarfcn;
-                cellInfoWcdma->signalStrengthWcdma.signalStrength =
-                        rillCellInfo->CellInfo.wcdma.signalStrengthWcdma.signalStrength;
+                cellInfoWcdma->cellIdentityWcdma.uarfcn = clampWarn("uarfcn",
+                        rillCellInfo->CellInfo.wcdma.cellIdentityWcdma.uarfcn, 412, 11000);
+                cellInfoWcdma->signalStrengthWcdma.signalStrength = clampWarn("signalStrength",
+                        rillCellInfo->CellInfo.wcdma.signalStrengthWcdma.signalStrength, 0, 31);
                 cellInfoWcdma->signalStrengthWcdma.bitErrorRate =
                         rillCellInfo->CellInfo.wcdma.signalStrengthWcdma.bitErrorRate;
                 break;
@@ -8032,8 +8032,8 @@ void convertRilCellInfoListToHal(void *response, size_t responseLen, hidl_vec<Ce
                         rillCellInfo->CellInfo.lte.cellIdentityLte.pci;
                 cellInfoLte->cellIdentityLte.tac =
                         rillCellInfo->CellInfo.lte.cellIdentityLte.tac;
-                cellInfoLte->cellIdentityLte.earfcn =
-                        rillCellInfo->CellInfo.lte.cellIdentityLte.earfcn;
+                cellInfoLte->cellIdentityLte.earfcn = clampWarn("earfcn",
+                        rillCellInfo->CellInfo.lte.cellIdentityLte.earfcn, 7, 262136);
                 cellInfoLte->signalStrengthLte.signalStrength =
                         rillCellInfo->CellInfo.lte.signalStrengthLte.signalStrength;
                 cellInfoLte->signalStrengthLte.rsrp = clampWarn("rsrp",
