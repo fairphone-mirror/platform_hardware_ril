@@ -17,6 +17,8 @@
 #ifndef RIL_MNC_H
 #define RIL_MNC_H
 
+#include <log/log.h>
+
 #include <climits>
 #include <cstdio>
 #include <string>
@@ -44,10 +46,18 @@ static inline std::string decode(int mnc) {
 
     char mncStr[4] = {0};
     switch (mncNumDigits) {
-        case 0:
+        case 0: {
             // Legacy MNC report hasn't set the number of digits; preserve current
             // behavior and make a string of the minimum number of required digits.
-            return std::to_string(umnc);
+            // HACK: Pad MNC string to at least two digits, as one-digit MNC is invalid.
+            std::string mncStr = std::to_string(umnc);
+            if (mncStr.length() == 1) {
+                RLOGW("ril::util::mnc::decode: padding mnc '%s' to two digits.", mncStr.c_str());
+                return "0" + mncStr;
+            } else {
+                return mncStr;
+            }
+        }
 
         case 2:
             snprintf(mncStr, sizeof(mncStr), "%03.3u", umnc);
